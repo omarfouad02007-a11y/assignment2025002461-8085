@@ -1,0 +1,32 @@
+; Name: Omar Fouad Ahmed | ID: 2025002461
+
+; --- Q1: Add two 8-bit numbers with carry ---
+LXI H, 2050H
+MOV A, M
+INX H
+ADD M
+INX H
+MOV M, A
+MVI A, 00H
+ADC A
+INX H
+MOV M, A
+HLT
+
+; --- Q2: 1's and 2's Complement ---
+LDA 2050H
+CMA
+STA 2051H
+ADI 01H
+STA 2052H
+HLT
+
+; --- Q3: Even or Odd ---
+LDA 2050H
+ANI 01H
+JZ EVEN
+MVI A, 01H
+JMP STORE
+EVEN: MVI A, 00H
+STORE: STA 2051H
+HLT
